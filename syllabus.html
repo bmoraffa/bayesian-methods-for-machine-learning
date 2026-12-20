@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syllabus · Bayesian Models for Machine Learning</title>
+<meta name="description" content="Syllabus for Bayesian Models for Machine Learning: aims, prerequisites, learning outcomes, key topics, and texts.">
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>try{var t=localStorage.getItem("bmml-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script defer src="assets/vendor/katex/katex.min.js"></script>
+<script defer src="assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="assets/js/site.js"></script>
+</head>
+<body data-page="syllabus" data-root="./">
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Course notes"></nav>
+  <main class="content" id="content">
+    <article class="page">
+      <header class="chapter-head">
+        <p class="kicker">Syllabus</p>
+        <h1>About the course</h1>
+        <p class="subtitle">What the course covers, what it assumes, and what you will be able to do at the end.</p>
+      </header>
+
+      <p class="lede">Many AI courses teach how to use models that already exist. This one teaches how those models are built. Two ideas carry the whole course: Bayes' rule, which tells us how to update beliefs in light of data, and the evidence lower bound (ELBO), which makes that update possible when exact calculation is out of reach.</p>
+
+      <p>From these two ideas we derive Gaussian processes, uncertainty estimates for neural networks, mixture and topic models, variational autoencoders, diffusion models, and confidence measures for large language models. By the end you should be able to explain why a model works, anticipate when it will fail, and design a new probabilistic model for a problem that no existing tool fits.</p>
+
+      <h2 id="approach">Approach</h2>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:32%">Principle</th><th>What it means in practice</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Derive before computing</strong></td><td>Every model is first written down and derived; computation follows as a check.</td></tr>
+          <tr><td><strong>One idea throughout</strong></td><td>Bayes' rule and the ELBO are introduced early and reused to build every later model.</td></tr>
+          <tr><td><strong>Each topic grows from the last</strong></td><td>Every chapter opens with the limitation of the previous one that it resolves.</td></tr>
+          <tr><td><strong>Uncertainty is checked</strong></td><td>Models are judged on whether their uncertainty is right: calibration, coverage, and behavior on unfamiliar inputs.</td></tr>
+          <tr><td><strong>Concepts over code</strong></td><td>The emphasis is on modeling choices, derivations and interpretation. Computation is small and runs on a laptop.</td></tr>
+          <tr><td><strong>Connected to practice</strong></td><td>Each method is tied to where it appears today, including AutoML, safety-critical prediction, generative AI and LLM systems.</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h2 id="prerequisites">Prerequisites</h2>
+      <p>The course is designed for students who have taken standard courses in probability, statistics, linear algebra and machine learning. Bayesian statistics and the neural network ideas needed later are taught along the way.</p>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:32%">Background</th><th>What we rely on</th></tr></thead>
+        <tbody>
+          <tr><td>Probability</td><td>Conditional probability, Bayes' theorem, common distributions, expectation</td></tr>
+          <tr><td>Statistics</td><td>Estimation, likelihood, confidence intervals</td></tr>
+          <tr><td>Linear algebra</td><td>Vectors, matrices, eigendecomposition; the multivariate Gaussian</td></tr>
+          <tr><td>Machine learning</td><td>Loss functions, regularization, kernels, basic neural networks</td></tr>
+          <tr><td>Taught in the course</td><td>Bayesian inference, KL divergence, the ELBO, latent variables</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h2 id="outcomes">Learning outcomes</h2>
+      <p>By the end of the course you will be able to:</p>
+      <ol class="outcomes">
+        <li>Formulate a Bayesian model and compute posterior and posterior predictive distributions, including Bayesian linear regression.</li>
+        <li>Extend Bayesian regression to Gaussian processes and use posterior uncertainty to make decisions.</li>
+        <li>Explain why exact inference fails for most models, derive the ELBO in two ways, and compare sampling, Laplace and variational approximations.</li>
+        <li>Quantify and evaluate uncertainty in neural network predictions using ensembles, calibration and conformal prediction.</li>
+        <li>Formulate latent variable models, derive EM for mixture models, and write the generative story and variational objective of a topic model.</li>
+        <li>Derive VAEs, hierarchical VAEs and diffusion models from one ELBO, explaining the single assumption that separates each from the previous one.</li>
+        <li>Measure uncertainty in the outputs of large language models, and design and communicate an original probabilistic modeling study.</li>
+      </ol>
+
+      <h2 id="topics">Key topics</h2>
+      <p>The course is organized by idea rather than by calendar. Each part builds on the one before it.</p>
+      <div class="topics">
+        <section class="topic">
+          <h3 id="topics-foundations"><small>Part I</small>Bayesian Foundations</h3>
+          <ul>
+            <li>Prior, likelihood, posterior, evidence</li>
+            <li>Conjugacy: the Beta–Binomial model</li>
+            <li>MLE, MAP, and ridge as a Gaussian prior</li>
+            <li>Exact Bayesian linear regression</li>
+            <li>Credible intervals and the posterior predictive</li>
+          </ul>
+        </section>
+        <section class="topic">
+          <h3 id="topics-inference"><small>Part II</small>Inference and Uncertainty</h3>
+          <ul>
+            <li>Gaussian processes and Bayesian optimization</li>
+            <li>Monte Carlo, MCMC, and the Laplace approximation</li>
+            <li>KL divergence, the ELBO, variational inference</li>
+            <li>Bayesian neural networks, ensembles, MC dropout</li>
+            <li>Calibration, temperature scaling, conformal prediction</li>
+          </ul>
+        </section>
+        <section class="topic">
+          <h3 id="topics-latent"><small>Part III</small>Latent Variables and VAEs</h3>
+          <ul>
+            <li>Gaussian mixtures and the EM algorithm</li>
+            <li>Anomaly detection by density</li>
+            <li>Topic models and latent Dirichlet allocation</li>
+            <li>Probabilistic PCA and the variational autoencoder</li>
+            <li>Amortized inference and reparameterization</li>
+          </ul>
+        </section>
+        <section class="topic">
+          <h3 id="topics-diffusion"><small>Part IV</small>Diffusion and Large Language Models</h3>
+          <ul>
+            <li>Hierarchical VAEs and the diffusion ELBO</li>
+            <li>Noise prediction, scores, and sampling</li>
+            <li>Classifier and classifier-free guidance</li>
+            <li>Token probabilities, self-consistency, semantic entropy</li>
+            <li>Hallucination detection and retrieval that abstains</li>
+          </ul>
+        </section>
+      </div>
+
+      <h2 id="texts">Texts and readings</h2>
+      <p>The notes on this site are self-contained. The texts below cover the same material in more depth, and the papers are the primary sources for each topic. Every chapter ends with its own reading list.</p>
+      <ul class="readings">
+        <li><span class="ref-authors">B. Moraffah</span>. <span class="ref-title">Geometry, Probability, and Learning: Foundations of Data Science and Machine Learning</span>, Vol. I.</li>
+        <li><span class="ref-authors">B. Moraffah</span>. <span class="ref-title">Diffusion Generative Models: Theory, Dynamics, and Scale</span>. Springer.</li>
+        <li><span class="ref-authors">C. Bishop and H. Bishop</span> (2024). <span class="ref-title">Deep Learning: Foundations and Concepts</span>. Springer.</li>
+      </ul>
+      <h3 id="papers">Selected papers</h3>
+      <ul class="readings">
+        <li><span class="ref-authors">Snoek, Larochelle, Adams</span> (2012). <span class="ref-title">Practical Bayesian optimization of machine learning algorithms</span>. NeurIPS.</li>
+        <li><span class="ref-authors">Blei, Kucukelbir, McAuliffe</span> (2017). <span class="ref-title">Variational inference: a review for statisticians</span>. JASA.</li>
+        <li><span class="ref-authors">Lakshminarayanan, Pritzel, Blundell</span> (2017). <span class="ref-title">Simple and scalable predictive uncertainty estimation using deep ensembles</span>. NeurIPS.</li>
+        <li><span class="ref-authors">Gal, Ghahramani</span> (2016). <span class="ref-title">Dropout as a Bayesian approximation</span>. ICML.</li>
+        <li><span class="ref-authors">Guo, Pleiss, Sun, Weinberger</span> (2017). <span class="ref-title">On calibration of modern neural networks</span>. ICML.</li>
+        <li><span class="ref-authors">Angelopoulos, Bates</span> (2023). <span class="ref-title">Conformal prediction: a gentle introduction</span>. Foundations and Trends in Machine Learning.</li>
+        <li><span class="ref-authors">Blei, Ng, Jordan</span> (2003). <span class="ref-title">Latent Dirichlet allocation</span>. JMLR.</li>
+        <li><span class="ref-authors">Kingma, Welling</span> (2019). <span class="ref-title">An introduction to variational autoencoders</span>. Foundations and Trends in Machine Learning.</li>
+        <li><span class="ref-authors">Vahdat, Kautz</span> (2020). <span class="ref-title">NVAE: a deep hierarchical variational autoencoder</span>. NeurIPS.</li>
+        <li><span class="ref-authors">Luo</span> (2022). <span class="ref-title">Understanding diffusion models: a unified perspective</span>. arXiv.</li>
+        <li><span class="ref-authors">Ho, Jain, Abbeel</span> (2020). <span class="ref-title">Denoising diffusion probabilistic models</span>. NeurIPS.</li>
+        <li><span class="ref-authors">Ho, Salimans</span> (2022). <span class="ref-title">Classifier-free diffusion guidance</span>. arXiv.</li>
+        <li><span class="ref-authors">Kadavath et al.</span> (2022). <span class="ref-title">Language models (mostly) know what they know</span>. arXiv.</li>
+        <li><span class="ref-authors">Farquhar, Kossen, Kuhn, Gal</span> (2024). <span class="ref-title">Detecting hallucinations in large language models using semantic entropy</span>. Nature.</li>
+        <li><span class="ref-authors">Lewis et al.</span> (2020). <span class="ref-title">Retrieval-augmented generation for knowledge-intensive NLP tasks</span>. NeurIPS.</li>
+      </ul>
+
+      <h2 id="computing">Computing</h2>
+      <p>Computation is deliberately small: short Python notebooks with NumPy, running on a personal laptop or a free hosted notebook. Each chapter of the notes includes a short "check it numerically" snippet that confirms a derivation in a few lines of code.</p>
+    </article>
+  </main>
+  <aside class="toc" id="toc" aria-label="On this page"></aside>
+</div>
+</body>
+</html>

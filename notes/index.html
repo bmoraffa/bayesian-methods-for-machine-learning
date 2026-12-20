@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes · Bayesian Models for Machine Learning</title>
+<meta name="description" content="All chapters of the course notes for Bayesian Models for Machine Learning.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>try{var t=localStorage.getItem("bmml-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="../assets/js/site.js"></script>
+</head>
+<body data-page="notes" data-root="../">
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Course notes"></nav>
+  <main class="content" id="content">
+    <div class="page">
+      <header class="chapter-head">
+        <p class="kicker">Course notes</p>
+        <h1>The notes</h1>
+        <p class="subtitle">Eleven chapters in four parts. Read them in order: each one starts where the last one stops.</p>
+      </header>
+
+      <p class="part-heading"><span>Part I</span>Bayesian Foundations</p>
+      <ul class="toc-list">
+        <li><a href="bayesian-inference.html"><span class="n">1</span><span class="t">Bayesian Inference from Scratch</span><span class="d">Why one prediction is not enough. Prior, likelihood, posterior and evidence; conjugacy and the Beta–Binomial model; the posterior predictive.</span></a></li>
+        <li><a href="bayesian-linear-regression.html"><span class="n">2</span><span class="t">Bayesian Linear Regression</span><span class="d">Ridge regression as a Gaussian prior, the exact posterior by Gaussian conditioning, credible intervals, and error bars from the posterior predictive.</span></a></li>
+      </ul>
+
+      <p class="part-heading"><span>Part II</span>Inference and Uncertainty</p>
+      <ul class="toc-list">
+        <li><a href="gaussian-processes.html"><span class="n">3</span><span class="t">Gaussian Processes and Bayesian Optimization</span><span class="d">From weights to functions with kernels; the GP posterior and its uncertainty; acquisition functions that use uncertainty to decide.</span></a></li>
+        <li><a href="approximate-inference.html"><span class="n">4</span><span class="t">Approximate Inference and the ELBO</span><span class="d">When the posterior has no closed form: Monte Carlo and MCMC, KL divergence, the ELBO derived two ways, mean-field variational inference, and the Laplace approximation.</span></a></li>
+        <li><a href="neural-network-uncertainty.html"><span class="n">5</span><span class="t">Uncertainty in Neural Networks</span><span class="d">Aleatoric and epistemic uncertainty, Bayesian neural networks, Laplace, deep ensembles, MC dropout, and detecting unfamiliar inputs.</span></a></li>
+        <li><a href="calibration-conformal.html"><span class="n">6</span><span class="t">Calibration and Conformal Prediction</span><span class="d">Is the uncertainty right? Reliability diagrams, temperature scaling, and conformal prediction with its distribution-free coverage guarantee.</span></a></li>
+      </ul>
+
+      <p class="part-heading"><span>Part III</span>Latent Variables and VAEs</p>
+      <ul class="toc-list">
+        <li><a href="mixtures-em-topic-models.html"><span class="n">7</span><span class="t">Mixture Models, EM, and Topic Models</span><span class="d">Bayes' rule for a hidden variable per data point; EM as coordinate ascent on the ELBO; anomaly detection; latent Dirichlet allocation.</span></a></li>
+        <li><a href="variational-autoencoders.html"><span class="n">8</span><span class="t">Variational Autoencoders</span><span class="d">Probabilistic PCA made nonlinear; amortized inference; the reparameterization trick; latent spaces and posterior collapse.</span></a></li>
+      </ul>
+
+      <p class="part-heading"><span>Part IV</span>Diffusion and Large Language Models</p>
+      <ul class="toc-list">
+        <li><a href="hierarchical-vaes-diffusion.html"><span class="n">9</span><span class="t">From Hierarchical VAEs to Diffusion</span><span class="d">Stacking latents, fixing the encoder to add noise, and deriving the diffusion ELBO term by term.</span></a></li>
+        <li><a href="diffusion-in-practice.html"><span class="n">10</span><span class="t">Diffusion in Practice: Denoising, Sampling, and Guidance</span><span class="d">Noise prediction, the score view, how many sampling steps are needed, and classifier and classifier-free guidance.</span></a></li>
+        <li><a href="llm-uncertainty.html"><span class="n">11</span><span class="t">Uncertainty in Large Language Models</span><span class="d">LLMs as probabilistic models; token probabilities, self-consistency and semantic entropy; detecting hallucinations; retrieval systems that know when to abstain.</span></a></li>
+      </ul>
+    </div>
+  </main>
+  <aside class="toc" id="toc" aria-label="On this page"></aside>
+</div>
+</body>
+</html>

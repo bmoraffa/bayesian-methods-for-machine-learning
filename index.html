@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bayesian Models for Machine Learning</title>
+<meta name="claude:search" content="A course website with full lecture notes on Bayesian machine learning, from Bayes' rule and Gaussian processes to variational inference, VAEs, diffusion models and uncertainty in large language models. Readers move through eleven chapters with derivations, figures, exercises and a syllabus, in a book-like layout with light and dark modes.">
+<meta name="description" content="Course notes for Bayesian Models for Machine Learning: from Bayes' rule to Gaussian processes, variational inference, VAEs, diffusion models and uncertainty in large language models.">
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>try{var t=localStorage.getItem("bmml-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script defer src="assets/vendor/katex/katex.min.js"></script>
+<script defer src="assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="assets/js/site.js"></script>
+</head>
+<body data-page="index" data-root="./">
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html"><em>p(θ|𝒟)</em>Bayesian Models for Machine Learning</a>
+    <nav aria-label="Main">
+      <a href="notes/index.html">Notes</a>
+      <a href="syllabus.html">Syllabus</a>
+    </nav>
+    <span data-theme-slot></span>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <p class="hero-eyebrow">Course notes</p>
+    <h1>Bayesian Models for <em>Machine Learning</em></h1>
+    <p class="hero-lede">How the models behind modern AI are built, not only how to use them. Starting from Bayes' rule, we derive Gaussian processes, uncertainty for neural networks, latent variable models, variational autoencoders, diffusion models, and confidence measures for large language models, all from one connected argument.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="notes/bayesian-inference.html">Start reading
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-ghost" href="syllabus.html">Read the syllabus</a>
+    </div>
+
+    <aside class="hero-formula" aria-label="The two ideas behind the course">
+      <p>Idea one · Bayes' rule</p>
+      \[ p(\theta \mid \D) \;=\; \frac{p(\D \mid \theta)\, p(\theta)}{p(\D)} \]
+      <hr>
+      <p>Idea two · The evidence lower bound</p>
+      \[ \log p(\D) \;\ge\; \E_{q}\!\left[\log p(\D, \theta)\right] - \E_{q}\!\left[\log q(\theta)\right] \]
+    </aside>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="label">One idea throughout</p>
+          <h2>Every model is the last one with one assumption changed</h2>
+        </div>
+        <p>Most courses meet these models as separate tools, each with its own notation and its own loss. Here they form a single derivation. Follow the chain and no model appears from nowhere.</p>
+      </div>
+      <ol class="chain">
+        <li class="key"><div class="step">Start</div><div class="node"><a href="notes/bayesian-inference.html">Bayes' rule</a></div><div class="how">A model becomes a distribution over answers, not a single answer.</div></li>
+        <li><div class="step">Add a Gaussian prior</div><div class="node"><a href="notes/bayesian-linear-regression.html">Bayesian regression</a></div><div class="how">Ridge regression turns out to be a prior; error bars come for free.</div></li>
+        <li><div class="step">Replace features with kernels</div><div class="node"><a href="notes/gaussian-processes.html">Gaussian processes</a></div><div class="how">Exact inference over flexible functions, and uncertainty used to decide.</div></li>
+        <li class="key"><div class="step">Lose conjugacy</div><div class="node"><a href="notes/approximate-inference.html">The ELBO</a></div><div class="how">When the posterior has no closed form, optimize a bound on the evidence.</div></li>
+        <li><div class="step">One latent per data point</div><div class="node"><a href="notes/mixtures-em-topic-models.html">Mixtures, EM, topics</a></div><div class="how">EM is coordinate ascent on the same ELBO.</div></li>
+        <li><div class="step">Make the latent continuous</div><div class="node"><a href="notes/variational-autoencoders.html">Variational autoencoders</a></div><div class="how">A neural decoder and an amortized encoder.</div></li>
+        <li class="key"><div class="step">Stack latents, fix the encoder</div><div class="node"><a href="notes/hierarchical-vaes-diffusion.html">Diffusion models</a></div><div class="how">A hierarchical VAE whose encoder only adds noise.</div></li>
+        <li><div class="step">Ask whether to trust it</div><div class="node"><a href="notes/llm-uncertainty.html">Uncertainty in LLMs</a></div><div class="how">The uncertainty tools of Part II, applied to generated text.</div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="label">The notes</p>
+          <h2>Four parts, organized by idea</h2>
+        </div>
+        <p>Each chapter opens with the limitation of the chapter before it, derives the model that resolves it, checks the derivation numerically, and ends with exercises.</p>
+      </div>
+      <div class="parts">
+        <article class="part-card">
+          <p class="pnum">Part I</p>
+          <h3>Bayesian Foundations</h3>
+          <p>Prior, likelihood and posterior; conjugacy; exact Bayesian regression and the meaning of an error bar.</p>
+          <ol>
+            <li><a href="notes/bayesian-inference.html"><span class="n">1</span>Bayesian Inference from Scratch<span class="arrow">→</span></a></li>
+            <li><a href="notes/bayesian-linear-regression.html"><span class="n">2</span>Bayesian Linear Regression<span class="arrow">→</span></a></li>
+          </ol>
+        </article>
+        <article class="part-card">
+          <p class="pnum">Part II</p>
+          <h3>Inference and Uncertainty</h3>
+          <p>Gaussian processes, the ELBO and approximate inference, uncertainty in neural networks, and how to tell whether that uncertainty is right.</p>
+          <ol>
+            <li><a href="notes/gaussian-processes.html"><span class="n">3</span>Gaussian Processes and Bayesian Optimization<span class="arrow">→</span></a></li>
+            <li><a href="notes/approximate-inference.html"><span class="n">4</span>Approximate Inference and the ELBO<span class="arrow">→</span></a></li>
+            <li><a href="notes/neural-network-uncertainty.html"><span class="n">5</span>Uncertainty in Neural Networks<span class="arrow">→</span></a></li>
+            <li><a href="notes/calibration-conformal.html"><span class="n">6</span>Calibration and Conformal Prediction<span class="arrow">→</span></a></li>
+          </ol>
+        </article>
+        <article class="part-card">
+          <p class="pnum">Part III</p>
+          <h3>Latent Variables and VAEs</h3>
+          <p>Hidden structure inferred with the ELBO: mixtures and EM, topic models, and the variational autoencoder.</p>
+          <ol>
+            <li><a href="notes/mixtures-em-topic-models.html"><span class="n">7</span>Mixture Models, EM, and Topic Models<span class="arrow">→</span></a></li>
+            <li><a href="notes/variational-autoencoders.html"><span class="n">8</span>Variational Autoencoders<span class="arrow">→</span></a></li>
+          </ol>
+        </article>
+        <article class="part-card">
+          <p class="pnum">Part IV</p>
+          <h3>Diffusion and Large Language Models</h3>
+          <p>Diffusion derived as a hierarchical VAE, how it is trained, sampled and steered, and how to measure when a language model should not be trusted.</p>
+          <ol>
+            <li><a href="notes/hierarchical-vaes-diffusion.html"><span class="n">9</span>From Hierarchical VAEs to Diffusion<span class="arrow">→</span></a></li>
+            <li><a href="notes/diffusion-in-practice.html"><span class="n">10</span>Diffusion in Practice<span class="arrow">→</span></a></li>
+            <li><a href="notes/llm-uncertainty.html"><span class="n">11</span>Uncertainty in Large Language Models<span class="arrow">→</span></a></li>
+          </ol>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="label">How the course works</p>
+          <h2>Derive first, then check</h2>
+        </div>
+        <p>The emphasis is on modeling choices, derivations and interpretation rather than software engineering. Computation is small and runs on a laptop.</p>
+      </div>
+      <div class="principles">
+        <div class="principle"><span class="pi">i.</span><h3>Derive before computing</h3><p>Every model is written down and its inference derived step by step. Code comes after, as a check.</p></div>
+        <div class="principle"><span class="pi">ii.</span><h3>One idea throughout</h3><p>Bayes' rule and the ELBO are introduced early and reused to build every later model.</p></div>
+        <div class="principle"><span class="pi">iii.</span><h3>Each chapter grows from the last</h3><p>Every chapter opens with the limitation it resolves, so it is always clear why the next idea is needed.</p></div>
+        <div class="principle"><span class="pi">iv.</span><h3>Uncertainty is checked</h3><p>Models are judged by whether their uncertainty is right, not only by accuracy: calibration, coverage, unfamiliar inputs.</p></div>
+        <div class="principle"><span class="pi">v.</span><h3>Know when it fails</h3><p>Each chapter says where its method breaks, not only how to run it.</p></div>
+        <div class="principle"><span class="pi">vi.</span><h3>Connected to practice</h3><p>Methods are tied to where they appear today: AutoML, safety-critical prediction, generative AI and LLM systems.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span>Bayesian Models for Machine Learning · Bahman Moraffah</span>
+    <span><a href="notes/index.html">All notes</a> · <a href="syllabus.html">Syllabus</a></span>
+  </div>
+</footer>
+</body>
+</html>
