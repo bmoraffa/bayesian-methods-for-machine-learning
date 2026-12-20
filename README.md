@@ -1,45 +1,33 @@
-# Bayesian Models for Machine Learning — course website
+# Bayesian Models for Machine Learning
 
-A static website (HTML, CSS, a little JavaScript) with full course notes.
-No build step, no frameworks: GitHub Pages serves the files as they are.
-Math is rendered with KaTeX and all fonts are included, so the site works offline too.
+Course notes and syllabus for an upper-level undergraduate course on probabilistic machine learning.
 
-## Put it online with GitHub Pages
-1. Create a new repository on GitHub (for example `bayesian-ml`).
-2. Upload everything in this folder to the repository root (keep the folder structure,
-   including the empty `.nojekyll` file).
-3. In the repository go to **Settings → Pages**, set **Source** to *Deploy from a branch*,
-   choose the `main` branch and the `/ (root)` folder, and save.
-4. After a minute the site is live at `https://<your-username>.github.io/<repository-name>/`.
+Most machine learning courses teach you how to use models that already exist. This one is about how they are built. The whole course rests on two ideas. The first is Bayes' rule, which tells us how to update what we believe after seeing data. The second is the evidence lower bound (ELBO), which lets us make that update when the exact calculation is out of reach. Starting from these two ideas, we derive Gaussian processes, uncertainty estimates for neural networks, mixture and topic models, variational autoencoders, diffusion models, and ways of measuring how much to trust a large language model.
 
-To use the address `https://<name>.github.io/` with no repository name, name the repository
-`<name>.github.io` (an organization account works the same way).
+Each chapter picks up where the previous one stops. We write the model down, derive its inference step by step, check the result with a few lines of code, and then look at where the method breaks.
 
-## Preview on your own computer
-Open `index.html` in a browser, or run `python3 -m http.server` in this folder and visit
-http://localhost:8000.
+## Topics
 
-## Where things are
-| Path | What it is |
-|---|---|
-| `index.html` | Home page |
-| `syllabus.html` | Syllabus (topics, outcomes, prerequisites, texts) |
-| `notes/index.html` | List of all chapters |
-| `notes/<chapter>.html` | One chapter of the notes |
-| `assets/css/site.css` | All styling, including light and dark themes |
-| `assets/js/site.js` | Sidebar, contents, previous/next links, math setup |
+**Part I. Bayesian foundations.** Prior, likelihood and posterior. Conjugacy and the Beta–Binomial model. Ridge regression as a Gaussian prior, and exact Bayesian linear regression with error bars.
 
-## Editing
-- **Text of a chapter:** edit `notes/<chapter>.html`. Math goes between `\( ... \)` (inline) or
-  `\[ ... \]` (display). Inside math in HTML, write `&lt;` for `<` and `&amp;` for `&`.
-- **Add, rename or reorder a chapter:** copy `_authoring/chapter_template.html` into `notes/`,
-  then add the chapter to the `NAV` list at the top of `assets/js/site.js`. The sidebar and the
-  previous/next links on every page update automatically. Also add it to `notes/index.html` and
-  the home page if you want it listed there.
-- **Colors and fonts:** the variables at the top of `assets/css/site.css`.
-- **Check a page for math errors** (needs Python with Playwright):
-  `python3 _authoring/check_math.py notes/<chapter>.html`
+**Part II. Inference and uncertainty.** Gaussian processes and Bayesian optimization. Monte Carlo, MCMC and the Laplace approximation. KL divergence, the ELBO and variational inference. Uncertainty in neural networks: Bayesian neural nets, deep ensembles, MC dropout. Calibration and conformal prediction.
 
-In this upload-ready copy, fonts and figures are built into the pages so the whole site is only 21 files.
-The full editing kit (separate figure files, the scripts that draw them, the chapter template and the page
-checker) is in the larger bayesian-ml-site.zip.
+**Part III. Latent variables and VAEs.** Gaussian mixtures and the EM algorithm. Topic models and latent Dirichlet allocation. Probabilistic PCA and the variational autoencoder.
+
+**Part IV. Diffusion and large language models.** Diffusion models derived as hierarchical VAEs. Noise prediction, sampling and guidance. Token probabilities, self-consistency and semantic entropy for detecting hallucinations, and retrieval systems that know when not to answer.
+
+## Background
+
+Students should have taken probability, statistics, linear algebra and an introductory machine learning course. No prior Bayesian statistics or deep learning course is needed; the neural network material we use is covered in class.
+
+## Texts
+
+- B. Moraffah, *Geometry, Probability, and Learning: Foundations of Data Science and Machine Learning*, Vol. I.
+- B. Moraffah, *Diffusion Generative Models: Theory, Dynamics, and Scale*, Springer.
+- C. Bishop and H. Bishop, *Deep Learning: Foundations and Concepts*, Springer, 2024.
+
+Each chapter of the notes also ends with a list of papers for further reading.
+
+## Instructor
+
+Bahman Moraffah
