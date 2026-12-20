@@ -23,7 +23,7 @@ Students should have taken probability, statistics, linear algebra and an introd
 ## Texts
 
 - B. Moraffah, *Geometry, Probability, and Learning: Foundations of Data Science and Machine Learning*, Vol. I.
-- B. Moraffah, *Diffusion Generative Models: Theory, Dynamics, and Scale*, Springer.
+- B. Moraffah, *Diffusion Generative Models: Theory, Dynamics, and Scale*, Springer 2027.
 - C. Bishop and H. Bishop, *Deep Learning: Foundations and Concepts*, Springer, 2024.
 
 Each chapter of the notes also ends with a list of papers for further reading.
